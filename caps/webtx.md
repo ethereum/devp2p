@@ -90,7 +90,6 @@ for each submitted transaction, in the same order as the transactions appeared i
 
 Version 1 was the introduction of the browser transaction submission protocol.
 
-
 [TxSubmit]: #txsubmit-0x00
 [TxResult]: #txresult-0x01 
 [Transaction Validation]: #transaction-validation 

@@ -31,6 +31,21 @@ certificate. This feature exists primarily for compatibility with WebTransport, 
 non-browser implementations should also verify the presented certificate upon connection
 to an ENR.
 
+### WebTransport CONNECT
+
+Browser connections use WebTransport session. The QUIC handshake must negotiate `h3` ALPN
+in this case, and both endpoints must enable QUIC datagrams as required by WebTransport.
+
+Once the connection is established, the client must send an extended CONNECT request to
+create a session. The path is `/devp2p`.
+
+The client must send exactly one CONNECT request per QUIC connection, and must send it
+within 2 seconds after the connection is created. Sending multiple CONNECT requests or not
+sending it, should be considered as protocol violation.
+
+The request must also carry the `WT-Available-Protocols` header, which is used for the
+excapability change described below.
+
 ### Capability Exchange
 
 As part of the connection setup, capabilities are exchanged between the two peers.
@@ -43,51 +58,12 @@ header.
 Second, the server processes the incoming capability list and matches it against its
 available capabilities. However, it does not set the `WT-Protocol` header in the response,
 since that can only carry a single protocol. Instead, it will deliver the list of chosen
-capabilities within the first RLP message on the first bidirectional stream, together with
-the `id-proof` (see section below).
+capabilities within the first RLP message on the first bidirectional stream.
 
 Thus, the first `handshake` message sent by the server on the first stream is
 
-    handshake = [id-proof, capabilities]
-    capabilities = [cap₁, cap₂, ..., capₙ]
+    handshake = [cap₁, cap₂, ..., capₙ]
 
-### Node ID Binding
-
-Since the public key used by TLS does not match the key used for signing the ENR, fresh
-connections must prove ownership of the node key that signed the ENR. The proof is a
-signature over a challenge string.
-
-    id-proof = sign(nodekey, challenge)
-
-How the challenge is created depends on the peer type. There are browser connections and
-node-to-node connections. The server can distinguish the two peer types by inspecting the
-`WT-Available-Protocols` header. If it contains a challenge, it is assumed to be a browser
-connection.
-
-Upon receiving `handshake` from the server, the client verifies the `id-proof` signature
-against the node key in the ENR which it dialed.
-
-#### Browser Connections
-
-For connections using WebTransport, the dialer generates a random 32 byte nonce and sends
-the challenge as a member of the `WT-Available-Protocols` header in the CONNECT request.
-
-    challenge = "ENR-key-proof-v1=" || hex(nonce)
-
-The server opens the first bidirectional stream and immediately sends its `handshake`
-message.
-
-#### Node-to-Node Connections
-
-For node to node connections, the challenge is derived from the negotiated key material
-of the QUIC connection. To get the key material, use a 'key exporter' with the `ENR key
-binding v1` label and a length of `32`.
-
-    challenge = "ENR-key-proof-v1=" || hex(tls-exported-key)
-    
-The server opens the first bidirectional stream and sends its `handshake`. dialer replies
-with its own id proof on the same stream. The server uses the recovered public key as 
-the node ID of the peer.
 
 ## Connection Termination
 
