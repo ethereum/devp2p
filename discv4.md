@@ -50,7 +50,8 @@ considered dead, removed and N₁ added to the tail of the bucket.
 To prevent traffic amplification attacks, implementations must verify that the sender of a
 query participates in the discovery protocol. The sender of a packet is considered
 verified if it has sent a valid [Pong] response with matching ping hash within the last 12
-hours.
+hours. Verification applies to the node ID and IP address of the sender together: a Pong
+verifies only the node that signed it, at the address it was received from.
 
 ## Recursive Lookup
 
