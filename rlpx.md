@@ -255,7 +255,9 @@ in Hello because they may be used by a future version.
 - `listenPort` (legacy) specifies the port that the client is listening on (on the
   interface that the present connection traverses). If 0 it indicates the client is
   not listening. This field should be ignored.
-- `nodeId` is the secp256k1 public key corresponding to the node's private key.
+- `nodeId` is the secp256k1 public key corresponding to the node's private key. It must
+  equal the static public key that the peer used in the RLPx handshake. If it does not,
+  the recipient disconnects with reason `0x09` (unexpected identity).
 
 ### Disconnect (0x01)
 
