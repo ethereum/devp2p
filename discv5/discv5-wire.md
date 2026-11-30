@@ -89,10 +89,10 @@ The `masked-header` contains the actual packet header, which starts with a fixed
     nonce         = uint96    -- nonce of message
 
 Decrypting the masked header data works as follows: The recipient constructs an AES/CTR
-stream cipher using its own node ID (`dest-id`) as the key and taking the IV from the
-packet. It can then decrypt the `static-header` and verify that `protocol-id` matches the
-expected string. If it does, the recipient can read `authdata-size` and unmask the
-remaining `authdata`.
+stream cipher using the first 16 bytes of its own node ID (`masking-key = dest-id[:16]`)
+as the key and taking the IV from the packet. It can then decrypt the `static-header` and
+verify that `protocol-id` matches the expected string. If it does, the recipient can read
+`authdata-size` and unmask the remaining `authdata`.
 
 Implementations should not respond to packets with mismatching `protocol-id`.
 
