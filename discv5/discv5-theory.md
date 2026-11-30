@@ -145,7 +145,7 @@ keys valid.
 ### Identity-Specific Cryptography in the Handshake
 
 Establishment of session keys is dependent on the [identity scheme] used by the recipient (i.e. the node
-which sends WHOAREYOU). Likewise, the signature over `id-sig-input` is made by the identity key of the
+which sends WHOAREYOU). Likewise, the signature over `id-signature-input` is made by the identity key of the
 initiator. It is not required that initiator and recipient use the same identity scheme in their respective
 node records. Implementations must be able to perform the handshake for all supported identity schemes.
 
