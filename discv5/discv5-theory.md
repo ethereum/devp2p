@@ -923,6 +923,12 @@ The exact encoding of TopDisc messages, ticket signatures, request identifiers, 
 returned advertisements, neighbour ENRs, and any application-specific advertisement payload is
 specified in the wire-format document.
 
+[EIP-778]: ../enr.md
+[identity scheme]: ../enr.md#record-structure
+[handshake message packet]: ./discv5-wire.md#handshake-message-packet-flag--2
+[WHOAREYOU packet]: ./discv5-wire.md#whoareyou-packet-flag--1
+[PING]: ./discv5-wire.md#ping-request-0x01
+[PONG]: ./discv5-wire.md#pong-response-0x02
 [RFC 5869]: https://www.rfc-editor.org/rfc/rfc5869
 [FINDNODE]: ./discv5-wire.md#findnode-request-0x03
 [REGTOPIC]: ./discv5-wire.md#regtopic-request-0x07
