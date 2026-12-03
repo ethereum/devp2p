@@ -144,7 +144,7 @@ Notes:
 
 - Nodes **must** always respond to the query.
 - If the node does **not** have the state for the requested state root, it **must** return
-  an empty reply. It is the responsibility of the caller to query an state not older than
+  an empty reply. It is the responsibility of the caller to query a state not older than
   128 blocks.
 - The responding node is allowed to return **less** data than requested (own QoS limits),
   but the node **must** return at least one account. If no accounts exist between `startingHash` and `limitHash`, then
@@ -216,7 +216,7 @@ Notes:
 - Nodes **must** always respond to the query.
 - If the node does **not** have the state for the requested state root or for **any**
   requested account hash, it **must** return an empty reply. It is the responsibility of
-  the caller to query an state not older than 128 blocks; and the caller is expected to
+  the caller to query a state not older than 128 blocks; and the caller is expected to
   only ever query existing accounts.
 - The responding node is allowed to return **less** data than requested (serving QoS
   limits), but the node **must** return at least one slot, unless none exists.
