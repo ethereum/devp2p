@@ -598,7 +598,7 @@ Each list of block receipts must be complete, with two exceptions:
 - When the request has a non-zero `firstBlockReceiptIndex`, the first block receipt list
   should start at that index and omit earlier items.
 - When the `lastBlockIncomplete` flag of the response is set to `1`, the server indicates
-  that the receipts of the last block in the response would overflow a message size of 10MB.
+  that the receipts of the last block in the response would overflow a message size of 10 MiB.
   The remaining items of the last list are missing in that case, and the client can fetch
   them using another `GetReceipts` request.
 
